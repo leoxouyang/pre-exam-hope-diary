@@ -1,0 +1,5 @@
+"Path","a","b","ab","Percentile 95% CI","Bootstrap p","FDR p","Successful / failed","Participants / observations","Note"
+"Hope -> Need satisfaction -> Positive affect",0.358,0.433,0.155,"[0.119, 0.192]","< .001","< .001","5000 / 0","311 / 1990","Participant-cluster percentile bootstrap; descriptive indirect association, not multilevel or causal mediation."
+"Hope -> Need satisfaction -> Negative affect",0.357,-0.128,-0.046,"[-0.085, -0.010]",".012",".012","5000 / 0","311 / 1990","Participant-cluster percentile bootstrap; descriptive indirect association, not multilevel or causal mediation."
+"Academic Stress -> Need satisfaction -> Positive affect",-0.112,0.433,-0.049,"[-0.064, -0.034]","< .001","< .001","5000 / 0","311 / 1990","Participant-cluster percentile bootstrap; descriptive indirect association, not multilevel or causal mediation."
+"Academic Stress -> Need satisfaction -> Negative affect",-0.112,-0.128,0.014,"[0.003, 0.026]",".010",".012","5000 / 0","311 / 1990","Participant-cluster percentile bootstrap; descriptive indirect association, not multilevel or causal mediation."

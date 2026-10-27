@@ -1,0 +1,8 @@
+*.pdf binary
+*.png binary
+*.csv text eol=lf
+*.md text eol=lf
+*.R text eol=lf
+*.cff text eol=lf
+*.json text eol=lf
+*.txt text eol=lf

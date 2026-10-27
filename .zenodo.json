@@ -1,0 +1,42 @@
+{
+  "title": "Hope diary: adolescent well-being before an examination",
+  "description": "Public code, synthetic example data, documentation, and aggregate outputs for a seven-day adolescent diary study. Participant-level empirical data are excluded.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Qin, Yao",
+      "affiliation": "School of Educational Science, Hunan Normal University"
+    },
+    {
+      "name": "Lu, Zhenghao",
+      "affiliation": "School of Educational Science, Hunan Normal University"
+    },
+    {
+      "name": "Peng, Yang",
+      "affiliation": "Counseling Center, Hunan Non-ferrous Metals Vocational and Technical College; School of Educational Science, Hunan Normal University"
+    },
+    {
+      "name": "Zhao, Yan",
+      "affiliation": "School of Educational Science, Hunan Normal University"
+    },
+    {
+      "name": "Li, Chenting",
+      "affiliation": "Hunan University of Chinese Medicine"
+    },
+    {
+      "name": "Peng, Yunshi",
+      "affiliation": "School of Educational Science, Hunan Normal University"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "adolescent well-being",
+    "diary study",
+    "hope",
+    "examination stress",
+    "multilevel modeling",
+    "reproducibility"
+  ]
+}

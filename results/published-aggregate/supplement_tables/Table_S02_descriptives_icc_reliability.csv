@@ -1,0 +1,6 @@
+"Variable","N","Observations","Mean","SD","Range","ICC","Daily alpha range","Omega within","Omega between","Note"
+"Positive affect",311,2004,3.407,1.205,"1.000 to 6.000",0.361,"0.846 to 0.924",0.882,0.963,"Two-level CFA composite reliability estimated with MLR."
+"Negative affect",311,2005,3.045,1.131,"1.000 to 6.000",0.391,"0.807 to 0.884",0.785,0.919,"Two-level CFA composite reliability estimated with MLR."
+"Need satisfaction",311,1995,3.773,1.099,"1.000 to 6.000",0.507,"0.586 to 0.819",0.654,0.87,"Three heterogeneous need facets; two-level one-factor model is just-identified (df = 0)."
+"Hope",311,2001,4.48,1.707,"1.000 to 8.000",0.666,"0.887 to 0.961",0.867,0.975,"Two-level CFA composite reliability estimated with MLR."
+"Academic Stress",311,2006,5.806,2.101,"1.000 to 10.000",0.541,"Not applicable (single item)",,,"Single item; internal consistency cannot be estimated."

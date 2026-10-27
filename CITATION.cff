@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software or these aggregate results, please cite them as below."
+title: "Hope diary: adolescent well-being before an examination"
+type: software
+authors:
+  - family-names: Qin
+    given-names: Yao
+    affiliation: "School of Educational Science, Hunan Normal University"
+  - family-names: Lu
+    given-names: Zhenghao
+    affiliation: "School of Educational Science, Hunan Normal University"
+  - family-names: Peng
+    given-names: Yang
+    affiliation: "Counseling Center, Hunan Non-ferrous Metals Vocational and Technical College; School of Educational Science, Hunan Normal University"
+  - family-names: Zhao
+    given-names: Yan
+    affiliation: "School of Educational Science, Hunan Normal University"
+  - family-names: Li
+    given-names: Chenting
+    affiliation: "Hunan University of Chinese Medicine"
+  - family-names: Peng
+    given-names: Yunshi
+    affiliation: "School of Educational Science, Hunan Normal University"
+version: 1.0.0
+date-released: 2026-10-27
+repository-code: "https://github.com/leoxouyang/hope-diary-adolescent-wellbeing"
+license: MIT
+keywords:
+  - adolescent well-being
+  - diary study
+  - hope
+  - examination stress
+  - multilevel modeling
+  - reproducibility

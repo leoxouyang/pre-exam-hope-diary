@@ -1,0 +1,4 @@
+"sample","participants","female","male","sex_missing","age_n","age_mean","age_sd","classes"
+"locked_all",359,282,71,6,353,15.9490084985836,0.455653105737774,6
+"primary_ge3",311,255,56,0,311,15.9646302250804,0.442175459539514,6
+"sensitivity_complete7",192,159,33,0,192,15.9895833333333,0.445919056037664,6

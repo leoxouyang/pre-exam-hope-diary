@@ -1,0 +1,19 @@
+"Panel","Outcome","Term","B","Standardized beta","Beta 95% CI","Marginal R2","Conditional R2","Random/residual SD","Variance"
+"A. Standardized within-person effects","Positive affect","Hope (within person)",0.224,0.229,"[0.178, 0.280]",,,,
+"A. Standardized within-person effects","Positive affect","Academic Stress (within person)",-0.153,-0.224,"[-0.271, -0.176]",,,,
+"A. Standardized within-person effects","Positive affect","Need satisfaction (within person)",0.425,0.34,"[0.286, 0.394]",,,,
+"A. Standardized within-person effects","Negative affect","Hope (within person)",-0.189,-0.212,"[-0.282, -0.142]",,,,
+"A. Standardized within-person effects","Negative affect","Academic Stress (within person)",0.145,0.232,"[0.177, 0.287]",,,,
+"A. Standardized within-person effects","Negative affect","Need satisfaction (within person)",-0.178,-0.155,"[-0.218, -0.093]",,,,
+"B. Model-explained variance","Positive affect","Model R2",,,"",0.489,0.633,,
+"B. Model-explained variance","Negative affect","Model R2",,,"",0.254,0.594,,
+"C. Random-effect and residual SDs","Positive affect","Random intercept SD",,,"",,,0.451,0.203
+"C. Random-effect and residual SDs","Positive affect","Hope random-slope SD",,,"",,,0.112,0.012
+"C. Random-effect and residual SDs","Positive affect","Academic Stress random-slope SD",,,"",,,0.104,0.011
+"C. Random-effect and residual SDs","Positive affect","Need-satisfaction random-slope SD",,,"",,,0.229,0.053
+"C. Random-effect and residual SDs","Positive affect","Residual SD",,,"",,,0.72,0.518
+"C. Random-effect and residual SDs","Negative affect","Random intercept SD",,,"",,,0.632,0.399
+"C. Random-effect and residual SDs","Negative affect","Hope random-slope SD",,,"",,,0.287,0.083
+"C. Random-effect and residual SDs","Negative affect","Academic Stress random-slope SD",,,"",,,0.129,0.017
+"C. Random-effect and residual SDs","Negative affect","Need-satisfaction random-slope SD",,,"",,,0.283,0.08
+"C. Random-effect and residual SDs","Negative affect","Residual SD",,,"",,,0.691,0.478

@@ -1,0 +1,17 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+output/runtime/
+data/restricted/
+data/raw/
+data/private/
+*.xlsx
+*.xls
+*.sav
+*.rds
+*.RData
+*identity*
+*reidentification*
+*participant_summary*
+*influence_ranked*
