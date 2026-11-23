@@ -1,9 +1,8 @@
-# Hope diary: adolescent well-being before an examination
+# Daily Hope, Academic Stress, Need Satisfaction, and Affect During the Week Before an Examination: A Seven-Day Diary Study of Within-Person Associations
 
 This repository contains the public, non-sensitive reproducibility materials for
-a seven-day diary study of adolescents' daily hope, examination stress, brief
-need satisfaction, and positive and negative affect before an important
-examination.
+a seven-day study of adolescents' daily hope, academic stress, basic psychological
+need satisfaction, and positive and negative affect before an examination.
 
 ## Scope and evidence boundary
 
@@ -24,10 +23,11 @@ original repeated-measures data anonymous.
 - analysis code showing the public model specification;
 - the locked empirical analysis code for inspection, without its restricted
   input or private outputs;
+- [R2/R3 revision analysis code and run instructions](empirical-analysis/README_R2R3.md);
 - a deterministic generator for fully synthetic example data;
 - synthetic data generated without sampling or perturbing participant records;
 - a data dictionary for the synthetic schema;
-- all manuscript and supplement aggregate tables (Tables 1-4 and S1-S13) as
+- the original submission's aggregate tables (Tables 1-4 and S1-S13) as
   frozen CSV files, plus selected aggregate figures;
 - the manuscript figure code (`empirical-analysis/R/19_publication_figures.R`
   and `empirical-analysis/R/20_analytical_framework_figure.R`);
@@ -67,7 +67,7 @@ manuscript and supplement table with its frozen aggregate CSV.
 
 ```text
 R/                              Synthetic-data generation and analysis
-empirical-analysis/             Inspectable locked analysis code; restricted input absent
+empirical-analysis/             Original and revision code; requires restricted inputs
 data/synthetic/                 Artificial example data only
 docs/                           Data dictionary and access documentation
 results/published-aggregate/    Frozen non-participant-level results
@@ -76,10 +76,10 @@ run_public_analysis.R           Public demonstration entry point
 verify_public_repository.R      Privacy and integrity checks
 ```
 
-Manuscript and supplement documents are not distributed in this repository
-before publication; every numerical result reported in them is available as a
-frozen aggregate CSV table in `results/published-aggregate/`. Exact
-administered item wording is not distributed. The legacy v7 package and its
+Frozen aggregate tables for the original submission are provided in
+`results/published-aggregate/`. The revision guide documents the additional
+analyses. Manuscript and supplement documents and exact administered item
+wording are not distributed in this repository. The legacy v7 package and its
 ZIP archive are not release artifacts and must not be published.
 
 ## Data and code availability

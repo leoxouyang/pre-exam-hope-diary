@@ -1,6 +1,7 @@
 # Empirical analysis code reference
 
-This directory preserves the code used for the locked empirical analysis. It is
+This directory preserves the code used for the locked empirical analysis.
+See [the revision analysis guide](README_R2R3.md) for the R2/R3 models and checks. It is
 included so that reviewers can inspect scoring, sample construction, centering,
 multilevel model specifications, bootstrap procedures, diagnostics, tables, and
 figures.
