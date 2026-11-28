@@ -2,7 +2,8 @@
 POMP scale (percent of maximum possible; Cohen, Cohen, Aiken, & West, 1999), primary sample.
 POMP = 100 * (score - scale minimum) / (scale maximum - scale minimum).
 Points: daily means; bands: descriptive t-based 95% CIs of available participant-day scores.
-Days 4-5 (Sat/Sun) were completed at home and are shaded.
+Days 4-5 (Sat/Sun) are shaded. Diaries were completed at school on all seven days.
+Use r2r3_figure3_pomp.R to draw the manuscript figure from the frozen aggregate table.
 Input : output/final/data/final_analysis_long.csv (locked; eligible_primary_ge3 == TRUE)
 Output: output/r2r3/figures/figure2_pomp.(png|pdf), output/r2r3/tables/figure2_pomp_daily_means.csv
 Outputs are aggregate summaries.
@@ -62,7 +63,7 @@ for ax, (v, label, lo, hi) in zip(axes, vars_):
     ax.tick_params(labelsize=8)
 for a in (axgrid[0, 0], axgrid[1, 0]):
     a.set_ylabel("Mean (POMP, 0–100)", fontsize=9)
-axgrid[1, 2].text(0.0, 0.5, "Shaded: Days 4–5 (Sat/Sun),\ncompleted at home.\nBands: 95% CIs.\nPOMP = 100 × (score − min) /\n(max − min) of each raw scale.", fontsize=8.5, va="center", transform=axgrid[1, 2].transAxes)
+axgrid[1, 2].text(0.0, 0.5, "Shaded: Days 4–5 (Sat/Sun),\nalso school days.\nBands: 95% CIs.\nPOMP = 100 × (score − min) /\n(max − min) of each raw scale.", fontsize=8.5, va="center", transform=axgrid[1, 2].transAxes)
 fig.supxlabel("Diary day", fontsize=10)
 fig.tight_layout()
 for ext in ("png", "pdf"):

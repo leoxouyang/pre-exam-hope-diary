@@ -1,10 +1,10 @@
 # run_r2r3.R — R2/R3 revision analyses
 #
 # Usage (from empirical-analysis/):
-#   R2R3_WORK_ROOT=/path/to/authorized/workspace Rscript run_r2r3.R
-#   R2R3_WORK_ROOT=/path/to/authorized/workspace R2R3_STEPS=22,23 Rscript run_r2r3.R
+#   Rscript run_r2r3.R                       # all steps
+#   R2R3_STEPS=22,23 Rscript run_r2r3.R      # selected steps only
 #
-# Requires the locked empirical analysis outputs in the authorized workspace
+# Requires the locked private outputs produced by run_final_private.R
 # (output/private/final/model_data_*.rds and output/final/data/final_analysis_long.rds).
 # Aggregate tables are written to output/r2r3/tables; model objects and imputations
 # (participant-level) are written to output/private/r2r3 and must stay private.

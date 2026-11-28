@@ -10,7 +10,7 @@ The original submission analyses are documented in [README.md](README.md).
 | 23 | AR(1) residual and classroom-by-day fixed-effect sensitivity analyses |
 | 24 | Two-level measurement models and need-item sensitivity analyses |
 | 25 | Sample inclusion, completion patterns, multiple imputation, and delta-adjusted sensitivity analyses |
-| 26 | Time trends with and without the joint weekend/home indicator |
+| 26 | Time trends using calendar weekdays only and adjusting for a Saturday/Sunday indicator |
 | 27 | Simulations with no direct lagged paths and exploratory reverse prior-day models |
 | 28 | Exploratory interaction and equivalence checks |
 | 29 | Aggregate results summary |
@@ -40,17 +40,33 @@ entry point. Keep restricted inputs, fitted model objects, and individual-level
 outputs in the authorized workspace. See [the data availability statement](../DATA_AVAILABILITY.md)
 and [the disclosure rules](../SECURITY_AND_PRIVACY.md).
 
-## Daily trajectory figure
+## Frozen revision results
 
-The revision figure plots daily means on a common percent-of-maximum-possible
-scale (POMP). To regenerate the plot and its aggregate table, use Python with
-`numpy`, `pandas`, and `matplotlib`, plus the authorized
-`output/final/data/final_analysis_long.csv` file. Run this command from
-`empirical-analysis/`.
+See [the revision aggregate tables](../results/published-aggregate/r2r3/).
+`A1_indirect_32000.csv` contains the estimates used to report the primary
+joint multilevel path models. The corresponding refit script takes an
+authorized model fit produced in Step 22 with the rstan backend:
 
 ```sh
-R2R3_WORK_ROOT=/path/to/authorized/workspace python3 scripts/r2r3_figure2_pomp.py
+Rscript scripts/r2r3_refit_affect.R FIT_RDS OUTPUT_DIRECTORY pa_mean
+Rscript scripts/r2r3_refit_affect.R FIT_RDS OUTPUT_DIRECTORY na_mean
 ```
 
-The figure and its aggregate table are written under `output/r2r3/` in the
-authorized workspace. The script filenames use the original figure numbering.
+The lower-iteration and alternative-model summaries are retained alongside
+the higher-iteration results. All seven days were school days. Step 26 uses
+the calendar weekend to define the sensitivity analyses.
+
+## Daily trajectory figure
+
+From the repository root, run the following with R packages `ggplot2`,
+`patchwork`, `ragg`, and `svglite` installed:
+
+```sh
+Rscript empirical-analysis/scripts/r2r3_figure3_pomp.R --apa
+```
+
+The script reads the frozen aggregate POMP table and writes Figure 3 to
+`output/runtime/figures_apa/`. Shading marks Saturday and Sunday, when
+students also attended classes. The historical CSV name reflects the former
+figure numbering. The Python script `r2r3_figure2_pomp.py` computes the same
+aggregate quantities from the authorized input and draws the earlier layout.

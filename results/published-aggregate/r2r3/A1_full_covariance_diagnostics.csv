@@ -1,0 +1,3 @@
+"sample","outcome","n_obs","n_participants","backend","chains","iter","max_rhat","min_ess_bulk","min_ess_tail","divergent_transitions","max_treedepth_hits"
+"primary_ge3","pa_mean",1990,311,"rstan",4,4000,1.00683481077691,430.481385018736,683.032209850185,0,0
+"primary_ge3","na_mean",1990,311,"rstan",4,4000,1.04486235801548,100.32977259511,238.59301367073,0,0

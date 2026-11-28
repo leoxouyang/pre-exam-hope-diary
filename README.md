@@ -27,8 +27,8 @@ original repeated-measures data anonymous.
 - a deterministic generator for fully synthetic example data;
 - synthetic data generated without sampling or perturbing participant records;
 - a data dictionary for the synthetic schema;
-- the original submission's aggregate tables (Tables 1-4 and S1-S13) as
-  frozen CSV files, plus selected aggregate figures;
+- the original aggregate tables and the frozen [revision results](results/published-aggregate/r2r3/),
+  including the higher-iteration path summaries and the daily trajectory data;
 - the manuscript figure code (`empirical-analysis/R/19_publication_figures.R`
   and `empirical-analysis/R/20_analytical_framework_figure.R`);
 - the participant-cluster jackknife code and frozen Table S6b output;
@@ -76,11 +76,12 @@ run_public_analysis.R           Public demonstration entry point
 verify_public_repository.R      Privacy and integrity checks
 ```
 
-Frozen aggregate tables for the original submission are provided in
+Frozen original and revision aggregate tables are provided in
 `results/published-aggregate/`. The revision guide documents the additional
-analyses. Manuscript and supplement documents and exact administered item
-wording are not distributed in this repository. The legacy v7 package and its
-ZIP archive are not release artifacts and must not be published.
+analyses and figure commands. Manuscript and supplement documents and exact
+administered item wording are not distributed in this repository. The legacy
+v7 package and its ZIP archive are not release artifacts and must not be
+published.
 
 ## Data and code availability
 

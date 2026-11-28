@@ -1,6 +1,5 @@
 # 29_r2r3_summary.R — collects every R2/R3 table into one Markdown file
-# (output/r2r3/R2R3_RESULTS_SUMMARY.md) used to fill the [PENDING ...] slots in
-# the latest manuscript in the manuscript revision folder. Aggregate results only.
+# (output/r2r3/R2R3_RESULTS_SUMMARY.md). Aggregate results only.
 # Status: current (added 2026-11-20).
 
 files <- sort(list.files(r2r3_table_dir, pattern = "\\.csv$", full.names = TRUE))

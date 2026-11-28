@@ -1,4 +1,4 @@
-# 21_r2r3_setup.R — shared setup for the R2/R3 revision analyses (the manuscript).
+# 21_r2r3_setup.R — shared setup for the R2/R3 revision analyses.
 # Sourced by run_r2r3.R into the global environment; not run on its own.
 # Status: current (added 2026-11-20). Does not modify any locked output.
 
@@ -27,12 +27,12 @@ term_labels <- c(
   need_wp = "Need satisfaction (within person)"
 )
 
-# Day 1 = Wednesday 3 July 2024; Days 4-5 = weekend, completed at home.
+# Day 1 = Wednesday 3 July 2024. All seven diary days were completed at school.
 diary_calendar <- data.frame(
   day = 1:7,
   date = as.character(seq(as.Date("2024-07-03"), by = "day", length.out = 7)),
   weekday = c("Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue"),
-  setting = c("classroom", "classroom", "classroom", "home", "home", "classroom", "classroom")
+  setting = rep("school", 7)
 )
 
 write_r2r3_table <- function(x, name) {
@@ -43,7 +43,7 @@ add_r2r3_columns <- function(d) {
   d |>
     mutate(
       id = as.character(id),
-      home_day = as.integer(day %in% c(4L, 5L)),
+      weekend_day = as.integer(day %in% c(4L, 5L)),
       class_day = if ("class_id" %in% names(d)) {
         interaction(class_id, day, drop = TRUE, sep = "_d")
       } else {

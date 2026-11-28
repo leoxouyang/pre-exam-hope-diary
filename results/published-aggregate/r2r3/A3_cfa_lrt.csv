@@ -1,0 +1,3 @@
+"comparison","chisq_diff_scaled","df_diff","p"
+"two_factor_both_levels vs one_factor_within",64.5057294941924,1,9.62520526304523e-16
+"two_factor_both_levels vs one_factor_between",28.5283461955085,1,9.23367162638744e-08

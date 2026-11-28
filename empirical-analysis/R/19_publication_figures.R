@@ -13,7 +13,6 @@ suppressPackageStartupMessages({
   library(lmerTest)
   library(ragg)
   library(svglite)
-  library(jsonlite)
 })
 
 script_arg <- grep("^--file=", commandArgs(), value = TRUE)
@@ -28,120 +27,29 @@ figure_profile <- tolower(Sys.getenv("HOPE_DIARY_FIGURE_PROFILE", "publication")
 if (!figure_profile %in% c("publication", "apa7")) {
   stop("HOPE_DIARY_FIGURE_PROFILE must be 'publication' or 'apa7'.", call. = FALSE)
 }
-apa7_profile <- identical(figure_profile, "apa7")
-text_scale <- if (apa7_profile) 1.80 else 1
+apa_diagnostics <- "--apa-diagnostics" %in% commandArgs(trailingOnly = TRUE)
+apa7_profile <- apa_diagnostics || identical(figure_profile, "apa7")
+text_scale <- if (apa_diagnostics) 1.52 else if (apa7_profile) 1.80 else 1
 scaled_pt <- function(value) value * text_scale
 
 source(file.path(rebuild_root, "R", "final_helpers.R"))
-nature_figure_root <- path.expand("~/.codex/skills/nature-figure")
-alignment_helper <- file.path(nature_figure_root, "scripts", "panel_alignment.R")
-if (file.exists(alignment_helper)) {
-  source(alignment_helper)
-} else {
-  # Public copy: the optional panel-alignment QA helper used during figure
-  # production is not distributed. Without it, the QA step is skipped; the
-  # figure content and layout are unaffected.
-  require_patchwork_panel_alignment <- function(...) invisible(NULL)
-}
-
-# Measure final patchwork panel containers from the rendered R grid viewports.
-# This also supports top-level panels that contain ggplot facets.
-write_patchwork_panel_layout <- function(
-  plot, manifest_path, width_in, height_in,
-  panel_ids = NULL, row_groups = NULL, column_groups = NULL,
-  exemptions = list()
-) {
-  probe_path <- tempfile(fileext = ".pdf")
-  grDevices::pdf(probe_path, width = width_in, height = height_in, useDingbats = FALSE)
-  device_open <- TRUE
-  on.exit({
-    if (device_open) grDevices::dev.off()
-    unlink(probe_path)
-  }, add = TRUE)
-
-  print(plot)
-  grid::grid.force()
-  viewport_names <- grid::grid.ls(viewports = TRUE, grobs = FALSE, print = FALSE)$name
-  panel_viewports <- viewport_names[grepl("^panel;", viewport_names)]
-  if (length(panel_viewports) < 2) {
-    panel_viewports <- viewport_names[grepl("^panel-[0-9]+\\.", viewport_names)]
-  }
-  if (length(panel_viewports) < 2) {
-    stop("At least two rendered patchwork panel viewports are required", call. = FALSE)
-  }
-
-  rectangles <- lapply(panel_viewports, function(viewport_name) {
-    grid::seekViewport(viewport_name)
-    lower_left <- grid::deviceLoc(grid::unit(0, "npc"), grid::unit(0, "npc"), valueOnly = TRUE)
-    upper_right <- grid::deviceLoc(grid::unit(1, "npc"), grid::unit(1, "npc"), valueOnly = TRUE)
-    grid::upViewport(0)
-    c(
-      left = lower_left$x * 72,
-      bottom = lower_left$y * 72,
-      right = upper_right$x * 72,
-      top = upper_right$y * 72
-    )
-  })
-  rectangle_matrix <- do.call(rbind, rectangles)
-  rectangle_matrix <- rectangle_matrix[
-    order(-rectangle_matrix[, "top"], rectangle_matrix[, "left"]),
-    ,
-    drop = FALSE
-  ]
-
-  if (is.null(panel_ids)) panel_ids <- letters[seq_len(nrow(rectangle_matrix))]
-  if (length(panel_ids) != nrow(rectangle_matrix)) {
-    stop("panel_ids must match the rendered patchwork panels", call. = FALSE)
-  }
-  row_values <- round(rectangle_matrix[, "top"], 3)
-  col_values <- round(rectangle_matrix[, "left"], 3)
-  row_levels <- sort(unique(row_values), decreasing = TRUE)
-  col_levels <- sort(unique(col_values))
-
-  panels <- lapply(seq_len(nrow(rectangle_matrix)), function(index) {
-    row_index <- match(row_values[index], row_levels) - 1L
-    col_index <- match(col_values[index], col_levels) - 1L
-    list(
-      id = panel_ids[index],
-      bbox_pt = unname(rectangle_matrix[index, ]),
-      grid_id = "patchwork-grid-1",
-      row_start = row_index,
-      row_stop = row_index + 1L,
-      col_start = col_index,
-      col_stop = col_index + 1L
-    )
-  })
-
-  manifest <- list(
-    schema_version = 1L,
-    backend = "r-patchwork",
-    figure = list(width_pt = width_in * 72, height_pt = height_in * 72),
-    panels = panels,
-    exemptions = exemptions
-  )
-  if (!is.null(row_groups)) manifest$row_groups <- lapply(row_groups, as.character)
-  if (!is.null(column_groups)) manifest$column_groups <- lapply(column_groups, as.character)
-  dir.create(dirname(manifest_path), recursive = TRUE, showWarnings = FALSE)
-  jsonlite::write_json(manifest, manifest_path, auto_unbox = TRUE, pretty = TRUE, digits = NA)
-
-  grDevices::dev.off()
-  device_open <- FALSE
-  unlink(probe_path)
-  invisible(manifest)
-}
-
-publication_root <- file.path(
+publication_root <- if (apa_diagnostics) {
+  file.path(rebuild_root, "output", "r2r3", "figures_apa")
+} else file.path(
   rebuild_root,
   "output",
   if (apa7_profile) "publication_assets_apa7_v4" else "publication_assets_v2"
 )
 main_figure_dir <- file.path(publication_root, "figures", "main")
-supp_figure_dir <- file.path(publication_root, "figures", "supplement")
+supp_figure_dir <- if (apa_diagnostics) publication_root else
+  file.path(publication_root, "figures", "supplement")
 source_data_dir <- file.path(publication_root, "source_data")
 qa_dir <- file.path(publication_root, "qa")
-dir.create(main_figure_dir, recursive = TRUE, showWarnings = FALSE)
+if (!apa_diagnostics) {
+  dir.create(main_figure_dir, recursive = TRUE, showWarnings = FALSE)
+  dir.create(source_data_dir, recursive = TRUE, showWarnings = FALSE)
+}
 dir.create(supp_figure_dir, recursive = TRUE, showWarnings = FALSE)
-dir.create(source_data_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(qa_dir, recursive = TRUE, showWarnings = FALSE)
 
 blue <- "#0F4D92"
@@ -173,40 +81,18 @@ theme_publication <- function(base_size = 7) {
 }
 
 save_publication_figure <- function(
-  plot, directory, stem, width_mm, height_mm,
-  alignment = FALSE, panel_ids = NULL,
-  row_groups = NULL, column_groups = NULL,
-  exemptions = list()
+  plot, directory, stem, width_mm, height_mm
 ) {
   width_in <- width_mm / 25.4
   height_in <- height_mm / 25.4
   base_path <- file.path(directory, stem)
 
-  if (isTRUE(alignment)) {
-    require_patchwork_panel_alignment(
-      plot,
-      manifest_path = file.path(qa_dir, paste0(stem, ".alignment-layout.json")),
-      report_path = file.path(qa_dir, paste0(stem, ".alignment.json")),
-      overlay_svg = file.path(qa_dir, paste0(stem, ".alignment.svg")),
-      width_in = width_in,
-      height_in = height_in,
-      panel_ids = panel_ids,
-      row_groups = row_groups,
-      column_groups = column_groups,
-      exemptions = exemptions,
-      audit_script = file.path(nature_figure_root, "scripts", "audit_panel_alignment.py"),
-      python = Sys.which("python3"),
-      tolerance_pt = 1.5,
-      gutter_tolerance_pt = 1.5,
-      strict = TRUE
-    )
-  }
-
   svglite::svglite(paste0(base_path, ".svg"), width = width_in, height = height_in)
   print(plot)
   dev.off()
 
-  if (identical(Sys.getenv("HOPE_DIARY_USE_QUARTZ_PDF"), "1")) {
+  if ((apa_diagnostics && identical(Sys.info()[["sysname"]], "Darwin")) ||
+      identical(Sys.getenv("HOPE_DIARY_USE_QUARTZ_PDF"), "1")) {
     grDevices::quartz(
       file = paste0(base_path, ".pdf"), type = "pdf",
       width = width_in, height = height_in,
@@ -233,6 +119,7 @@ save_publication_figure <- function(
   print(plot)
   dev.off()
 
+  if (apa_diagnostics) return(invisible(base_path))
   ragg::agg_tiff(
     paste0(base_path, ".tiff"), width = width_in, height = height_in,
     units = "in", res = 600, compression = "lzw", background = "white"
@@ -244,6 +131,7 @@ save_publication_figure <- function(
 long <- readRDS(file.path(final_data_dir, "final_analysis_long.rds")) |>
   filter(eligible_primary_ge3)
 
+if (!apa_diagnostics) {
 variable_map <- c(
   pa_mean = "Positive affect",
   na_mean = "Negative affect",
@@ -324,10 +212,7 @@ write.csv(
 
 save_publication_figure(
   figure_2, main_figure_dir, "Figure_2_daily_trends_small_multiples",
-  width_mm = 183, height_mm = 155,
-  alignment = TRUE,
-  panel_ids = letters[1:5],
-  column_groups = list(letters[1:5])
+  width_mm = 183, height_mm = 155
 )
 
 # Figure 3. Standardized focal within-person coefficients and 95% CIs.
@@ -449,6 +334,7 @@ save_publication_figure(
   width_mm = if (apa7_profile) 140 else 89,
   height_mm = if (apa7_profile) 90 else 72
 )
+}
 
 # Figure S2. Residual and random-effect diagnostics for the two primary models.
 d <- prepare_final_model_data(long)
@@ -486,7 +372,7 @@ random_effect_data <- bind_rows(lapply(names(diagnostic_models), function(outcom
       ),
       Term = recode(
         term_name,
-        `(Intercept)` = "Random intercept",
+        `(Intercept)` = if (apa_diagnostics) "Intercept" else "Random intercept",
         hope_wp = "Hope slope",
         stress_wp = "Stress slope",
         need_wp = "Need slope"
@@ -602,6 +488,32 @@ diagnostic_random_qq <- ggplot(
     axis.title = element_text(size = scaled_pt(if (apa7_profile) 6.5 else 6.2))
   )
 
+if (apa_diagnostics) {
+  # The landscape layout keeps the diagnostic note with all three panels.
+  residual_fitted_landscape <- diagnostic_residual_fitted +
+    scale_y_continuous(breaks = scales::breaks_extended(n = 3)) +
+    labs(title = "a", y = "Std. residual")
+  residual_qq_landscape <- diagnostic_residual_qq +
+    scale_y_continuous(breaks = scales::breaks_extended(n = 3)) +
+    labs(title = "b", y = "Ordered residual")
+  random_qq_landscape <- diagnostic_random_qq +
+    scale_y_continuous(breaks = scales::breaks_extended(n = 3)) +
+    labs(title = "c", y = "Random effect")
+  figure_s2_landscape <- residual_fitted_landscape + residual_qq_landscape +
+    random_qq_landscape +
+    plot_layout(design = "AB\nCC", heights = c(1, 1.48)) &
+    theme(
+      plot.title = element_text(face = "bold", size = 10.5, family = "Helvetica"),
+      plot.title.position = "plot",
+      plot.margin = margin(3, 5, 3, 7)
+    )
+  save_publication_figure(
+    figure_s2_landscape, supp_figure_dir, "Figure_S2_primary_model_diagnostics",
+    width_mm = 9.4 * 25.4, height_mm = 3.40 * 25.4
+  )
+  quit(save = "no")
+}
+
 figure_s2 <- diagnostic_residual_fitted /
   diagnostic_residual_qq /
   diagnostic_random_qq +
@@ -615,10 +527,7 @@ figure_s2 <- diagnostic_residual_fitted /
 
 save_publication_figure(
   figure_s2, supp_figure_dir, "Figure_S2_primary_model_diagnostics",
-  width_mm = 183, height_mm = if (apa7_profile) 170 else 205,
-  alignment = TRUE,
-  panel_ids = c("a", "b", "c"),
-  column_groups = list(c("a", "b", "c"))
+  width_mm = 183, height_mm = if (apa7_profile) 170 else 205
 )
 
 # Figure S3. Exploratory three-way interaction using fixed-effect predictions.
@@ -707,10 +616,7 @@ write.csv(
 
 save_publication_figure(
   figure_s3, supp_figure_dir, "Figure_S3_three_way_predictions",
-  width_mm = 183, height_mm = if (apa7_profile) 110 else 100,
-  alignment = TRUE,
-  panel_ids = c("a", "b"),
-  row_groups = list(c("a", "b"))
+  width_mm = 183, height_mm = if (apa7_profile) 110 else 100
 )
 
 captions <- c(
@@ -774,7 +680,7 @@ asset_index <- c(
   "- Figure captions: `FIGURE_CAPTIONS.md`",
   "- Figure-level source data: `source_data/`",
   "- QA summary: `qa/QA_REPORT.md`",
-  "- Alignment and rendered-output audits: `qa/`",
+  "- Figure specifications: `qa/`",
   "- Reproduction scripts: `../../R/19_publication_figures.R` and `../../R/20_analytical_framework_figure.R`",
   "",
   "Each figure is provided as editable SVG, vector PDF, 300-dpi PNG, and 600-dpi LZW-compressed TIFF."
